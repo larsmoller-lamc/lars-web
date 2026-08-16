@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lars-web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cyan: #009DF0;
+    --ocean: #05326E;
+    --forest: #125A40;
+    --heath: #62294B;
+    --mountain: #273943;
+    --grass: #ADD095;
+    --pebble: #E3E1D8;
+    --field: #FF8855;
+    --sand: #FFE682;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #FAF9F5 0%, var(--pebble) 100%);
+    color: var(--ocean);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 24px 64px;
+  }
+
+  header {
+    margin-bottom: 48px;
+    text-align: left;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ocean);
+    line-height: 1;
+  }
+
+  h1 .dot {
+    color: var(--cyan);
+  }
+
+  .tagline {
+    margin-top: 12px;
+    font-size: 1.05rem;
+    color: var(--mountain);
+    opacity: 0.75;
+    font-weight: 400;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    position: relative;
+    display: block;
+    background: white;
+    border-radius: 16px;
+    padding: 28px 24px 24px;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+                box-shadow 0.25s ease;
+    box-shadow: 0 1px 3px rgba(5, 50, 110, 0.06),
+                0 1px 2px rgba(5, 50, 110, 0.04);
+    border: 1px solid rgba(5, 50, 110, 0.05);
+    min-height: 180px;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--accent);
+    transition: height 0.25s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(5, 50, 110, 0.10),
+                0 4px 8px rgba(5, 50, 110, 0.06);
+  }
+
+  .card:hover::before {
+    height: 10px;
+  }
+
+  .card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-size: 1.4rem;
+  }
+
+  .card h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ocean);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .card p {
+    font-size: 0.95rem;
+    color: var(--mountain);
+    opacity: 0.8;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  .card-arrow {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .card:hover .card-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Accent-farver pr. kort */
+  .card.runner       { --accent: var(--forest);  --accent-soft: rgba(18, 90, 64, 0.10); }
+  .card.opskrifter   { --accent: var(--field);   --accent-soft: rgba(255, 136, 85, 0.12); }
+  .card.streaming    { --accent: var(--heath);   --accent-soft: rgba(98, 41, 75, 0.10); }
+  .card.dj           { --accent: var(--cyan);    --accent-soft: rgba(0, 157, 240, 0.10); }
+  .card.merete       { --accent: var(--ocean);   --accent-soft: rgba(5, 50, 110, 0.08); }
+  .card.norge        { --accent: var(--mountain);--accent-soft: rgba(39, 57, 67, 0.10); }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(5, 50, 110, 0.08);
+    font-size: 0.85rem;
+    color: var(--mountain);
+    opacity: 0.6;
+    text-align: center;
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 32px 20px 48px; }
+    .grid { grid-template-columns: 1fr; gap: 16px; }
+    .card { min-height: 160px; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>lars-web<span class="dot">.</span></h1>
+      </div>
+      <p class="tagline">Samlet indgang til mine web-apps</p>
+    </header>
+
+    <main class="grid">
+      <a class="card runner" href="https://larsmoller-lamc.github.io/runner/">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13" cy="4" r="2"/>
+            <path d="M4 22l5-7 3-3 3 4 5-1"/>
+            <path d="M9 15l-2-4 4-3 4 2 2 4"/>
+          </svg>
+        </div>
+        <h2>Runner</h2>
+        <p>Løbetræning, tider og tracking</p>
+        <span class="card-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="card opskrifter" href="https://larsmoller-lamc.github.io/opskrifter/">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2v6a3 3 0 0 0 3 3v11"/>
+            <path d="M6 2h6v6a3 3 0 0 1-3 3"/>
+            <path d="M18 2v20"/>
+            <path d="M18 8c1.5 0 3-1.5 3-3s-1.5-3-3-3"/>
+          </svg>
+        </div>
+        <h2>Opskrifter</h2>
+        <p>Samling af favoritter i køkkenet</p>
+        <span class="card-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="card streaming" href="https://larsmoller-lamc.github.io/streaming/">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="15" rx="2"/>
+            <polygon points="10 8 15 11.5 10 15" fill="currentColor"/>
+            <line x1="8" y1="22" x2="16" y2="22"/>
+          </svg>
+        </div>
+        <h2>Film og Serier</h2>
+        <p>Watchlist og anbefalinger</p>
+        <span class="card-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="card dj" href="https://larsmoller-lamc.github.io/dj-program/">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+            <line x1="12" y1="3" x2="12" y2="6"/>
+          </svg>
+        </div>
+        <h2>DJ</h2>
+        <p>Læringsprogram til Pioneer DDJ-400</p>
+        <span class="card-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="card merete" href="https://larsmoller-lamc.github.io/merete-erindringer/">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/>
+            <line x1="8" y1="9" x2="16" y2="9"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>
+        </div>
+        <h2>Meretes Erindringer</h2>
+        <p>Nedskrevne minder og fortællinger</p>
+        <span class="card-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="card norge" href="https://larsmoller-lamc.github.io/norge2026/">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 20l5-9 4 6 3-4 6 7z"/>
+            <circle cx="17" cy="6" r="2"/>
+          </svg>
+        </div>
+        <h2>Arendal og Sirdal 2026</h2>
+        <p>Rejseplan og info til Norge-turen</p>
+        <span class="card-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </span>
+      </a>
+    </main>
+
+    <footer>
+      Lars Møller Christensen · larsmoller-lamc.github.io
+    </footer>
+  </div>
+</body>
+</html>
