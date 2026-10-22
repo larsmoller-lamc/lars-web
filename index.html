@@ -21,6 +21,7 @@
     --moss-deep: #0F3D2E;
     --leaf: #3E7D4F;
     --runner-red: #E63946;
+    --black: #111111;
   }
 
   * {
@@ -175,6 +176,7 @@
   .card.opskrifter   { --accent: var(--forest);     --accent-soft: rgba(18, 90, 64, 0.10); }
   .card.todo         { --accent: var(--leaf);       --accent-soft: rgba(62, 125, 79, 0.12); }
   .card.streaming    { --accent: var(--cyan);       --accent-soft: rgba(0, 157, 240, 0.10); }
+  .card.aktier       { --accent: var(--black);      --accent-soft: rgba(17, 17, 17, 0.08); }
   .card.dj           { --accent: var(--grass);      --accent-soft: rgba(173, 208, 149, 0.20); }
   .card.merete       { --accent: var(--ocean);      --accent-soft: rgba(5, 50, 110, 0.08); }
   .card.norge        { --accent: var(--mountain);   --accent-soft: rgba(39, 57, 67, 0.10); }
@@ -242,25 +244,6 @@
         </span>
       </a>
 
-      <a class="card opskrifter" href="https://larsmoller-lamc.github.io/opskrifter/">
-        <div class="card-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2v6a3 3 0 0 0 3 3v11"/>
-            <path d="M6 2h6v6a3 3 0 0 1-3 3"/>
-            <path d="M18 2v20"/>
-            <path d="M18 8c1.5 0 3-1.5 3-3s-1.5-3-3-3"/>
-          </svg>
-        </div>
-        <h2>Opskrifter</h2>
-        <p>Samling af favoritter i køkkenet</p>
-        <span class="card-arrow">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"/>
-            <polyline points="12 5 19 12 12 19"/>
-          </svg>
-        </span>
-      </a>
-
       <a class="card todo" href="https://larsmoller-lamc.github.io/todo/">
         <div class="card-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -290,6 +273,43 @@
         </div>
         <h2>Film og Serier</h2>
         <p>Watchlist og anbefalinger</p>
+        <span class="card-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="card opskrifter" href="https://larsmoller-lamc.github.io/opskrifter/">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2v6a3 3 0 0 0 3 3v11"/>
+            <path d="M6 2h6v6a3 3 0 0 1-3 3"/>
+            <path d="M18 2v20"/>
+            <path d="M18 8c1.5 0 3-1.5 3-3s-1.5-3-3-3"/>
+          </svg>
+        </div>
+        <h2>Opskrifter</h2>
+        <p>Samling af favoritter i køkkenet</p>
+        <span class="card-arrow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </span>
+      </a>
+
+      <a class="card aktier" href="https://larsmoller-lamc.github.io/aktier/">
+        <div class="card-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 17 9 11 13 15 21 7"/>
+            <polyline points="15 7 21 7 21 13"/>
+            <line x1="3" y1="21" x2="21" y2="21"/>
+          </svg>
+        </div>
+        <h2>Aktier</h2>
+        <p>Beholdning, handler og årets gevinst/tab</p>
         <span class="card-arrow">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="12" x2="19" y2="12"/>
